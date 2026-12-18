@@ -86,6 +86,9 @@ jobs:
           APP_RELEASE_CHANNEL: stable
         run: npm run build
 
+      - name: Build built-in source mods
+        run: npm run sources:build
+
       - name: Package Electron app
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
@@ -169,7 +172,7 @@ jobs:
           cat > release-notes.md <<EOF
           Folia fork v${VERSION}
 
-          基于 chthollyphile/folia-major 的个人 fork 构建，包含私房菜定制（播放音源兜底、Nix 打包）。
+          基于 chthollyphile/folia-major 的个人 fork 构建，包含私房菜定制（内置网易云音乐、播放音源兜底、Nix 打包）。
 
           ## 安装包
 

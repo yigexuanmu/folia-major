@@ -180,6 +180,9 @@ stdenv.mkDerivation (finalAttrs: {
     cp .mnn-build/libfolia_mnn.so build/mnn/linux-${nodeArch}/libfolia_mnn.so
 
     pnpm exec vite build
+    # Folium 2.0 的内置音源模组（sources/<id>/ → dist-mods/），打包版从 resources/builtin-mods 加载，
+    # 非 electron-builder 的 Nix 包从 appdir/dist-mods 加载（discovery.cjs 的 getBuiltinModsDirectory）。
+    node dev/sources/build.mjs
     runHook postBuild
   '';
 
@@ -188,6 +191,8 @@ stdenv.mkDerivation (finalAttrs: {
     appdir=$out/lib/folia-major
     mkdir -p $appdir
     cp -a dist $appdir/
+    # 内置音源模组（含网易云）：开发/未打包模式在 <appPath>/dist-mods 找
+    cp -a dist-mods $appdir/dist-mods
     # build/ assets: main.cjs resolves icons via __dirname/../build/*
     # (tray icon, thumbar icons); electron-builder copies them as extraResources
     # for packaged builds, the nix package needs them in-place too
